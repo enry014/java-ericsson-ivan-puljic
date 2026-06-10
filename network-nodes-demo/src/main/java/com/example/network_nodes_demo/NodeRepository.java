@@ -1,8 +1,11 @@
 package com.example.network_nodes_demo;
 
+import org.springframework.stereotype.Repository;
+
 import java.util.ArrayList;
 import java.util.List;
 
+@Repository
 public class NodeRepository {
 
     private final List<Node> nodes= new ArrayList<>();
@@ -24,6 +27,24 @@ public class NodeRepository {
                 .orElse(null);
     }
 
+    public Node save(Node node){
+        nodes.add(node);
+        return node;
+    }
+
+    public List<Node> findByVendor(String vendor){
+        return nodes.stream()
+                .filter(node -> node.getVendor().equalsIgnoreCase(vendor))
+                .toList();
+
+    }
+
+    public List<Node> findByLocation(String location){
+        return nodes.stream()
+                .filter(node -> node.getLocation().equalsIgnoreCase(location))
+                .toList();
+
+    }
 
 
 }
